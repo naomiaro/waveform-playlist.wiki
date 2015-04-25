@@ -1,4 +1,10 @@
-Initial config of the playlist is passed via the 'state' property on the config object. It can be one of (cursor|select|fadein|fadeout|shift). All tracks in the playlist will be in the same state at any given time. 
+Initial config of the playlist is passed via the 'state' property on the config object. It can be one of:
+
+    config = {
+        state: (cursor|select|fadein|fadeout|shift)
+    };
+
+All tracks in the playlist will be in the same state at any given time. 
 
 You can disable certain states on individual tracks incase there is a use case where an action is not wanted on a particular track. One example could be keeping a beat track stationary in 'shift' mode, while enabling movement in time for all other tracks in the playlist.
 
