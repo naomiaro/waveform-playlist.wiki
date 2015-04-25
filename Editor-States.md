@@ -1,0 +1,21 @@
+Initial config of the playlist is passed via the 'state' property on the config object. It can be one of (cursor|select|fadein|fadeout|shift). All tracks in the playlist will be in the same state at any given time. You can disable certain states on individual tracks incase there is a use case where an action is not wanted on a particular track. One example could be keeping a beat track stationary in 'shift' mode, while enabling movement in time for all other tracks in the playlist.
+
+### Cursor
+
+A single time point can be selected on mouse click on the track. When the track is played, playback will resume from this point in time until the end of the track.
+
+### Select
+
+A single time point or range (selection) of time can be selected by mouse click or click and drag on the track. Shift + click will increase or decrease the existing selection on the track. When the track is played, playback will start from the first point in time and either go to the end of the track or the end of the selection.
+
+### Fade In
+
+When a track is clicked, a fade in is created from the beginning of the track until the point which the track has been clicked. Fade type is based on the config 'fadeType' property and can be one of either (linear|logarithmic|exponential|sCurve).
+
+### Fade Out
+
+When a track is clicked, a fade out is created from the end of the track back until the point which the track has been clicked. Fade type is based on the config 'fadeType' property and can be one of either (linear|logarithmic|exponential|sCurve).
+
+### Shift
+
+On click and drag a track is shifted in time until mouse up. This is used to reposition the starting time of a track relative to another track in the playlist.
