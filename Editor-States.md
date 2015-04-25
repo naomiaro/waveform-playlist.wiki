@@ -4,9 +4,20 @@ Initial config of the playlist is passed via the 'state' property on the config 
         state: (cursor|select|fadein|fadeout|shift)
     };
 
-All tracks in the playlist will be in the same state at any given time. 
+All tracks in the playlist will be in the same state at any given time. By default every state is enabled for each track in the playlist. You can disable certain states on individual tracks incase there is a use case where an action is not wanted on a particular track.
 
-You can disable certain states on individual tracks incase there is a use case where an action is not wanted on a particular track. One example could be keeping a beat track stationary in 'shift' mode, while enabling movement in time for all other tracks in the playlist.
+-One example could be keeping a beat track stationary in 'shift' mode, while enabling movement in time for all other tracks in the playlist.
+
+    var tracks = [
+        {
+            src: "beat_track..."
+            states: {
+                shift: false
+            }
+        }
+    ];
+
+-Another example would be for setting fade in and fade out between two tracks. The below track states would disable fadein and time movement but allow fadeout on the first track, while the second track can have its fade in set and be moved in time relative to the first track but not have a fade out set.
 
     var tracks = [
         {
