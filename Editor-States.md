@@ -4,7 +4,7 @@ Initial config of the playlist is passed via the 'state' property on the config 
         state: (cursor|select|fadein|fadeout|shift)
     };
 
-All tracks in the playlist will be in the same state at any given time. By default every state is enabled for each track in the playlist. You can disable certain states on individual tracks incase there is a use case where an action is not wanted on a particular track.
+All tracks in the playlist will be in the same state at any given time. The playlist state must be changed to transition to the behaviour of another state. By default every state is enabled for each track in the playlist. You can disable certain states on individual tracks incase there is a use case where an action is not wanted on a particular track.
 
 ===
 
@@ -38,6 +38,18 @@ All tracks in the playlist will be in the same state at any given time. By defau
             }
         }
     ];
+
+===
+
+By providing markup like below within the playlist container passed to the config option, the editor will automatically manage switching editor states for you when a user clicks these buttons. (Styling is left to you)
+
+    <div>
+        <span class="btn-cursor data-state="cursor"></span>
+        <span class="btn-select" data-state="select"></span>
+        <span class="btn-shift" data-state="shift"></span>
+        <span class="btn-fadein" data-state="fadein"></span>
+        <span class="btn-fadeout" data-state="fadeout"></span>
+    </div>
 
 ===
 
